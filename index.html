@@ -1,1448 +1,806 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Qevix · Smart Digital Solutions</title>
-    <!-- Google Font & Font Awesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* ---------- GLOBAL RESET & VARIABLES ---------- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            /* Light theme colors - clean & professional */
-            --bg: #ffffff;
-            --bg-soft: #f8fafc;
-            --bg-card: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --primary: #2563eb;
-            --primary-light: #3b82f6;
-            --primary-soft: #dbeafe;
-            --primary-dark: #1d4ed8;
-            --accent: #7c3aed;
-            --accent-light: #ede9fe;
-            --border: #e2e8f0;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.03), 0 2px 4px -1px rgba(0,0,0,0.02);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.03), 0 4px 6px -2px rgba(0,0,0,0.02);
-            --radius-sm: 6px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --radius-xl: 28px;
-            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --transition: all 0.25s ease;
-            --container: 1200px;
-        }
-
-        body {
-            font-family: var(--font);
-            background-color: var(--bg);
-            color: var(--text-primary);
-            line-height: 1.6;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container {
-            width: 100%;
-            max-width: var(--container);
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ---------- TYPOGRAPHY (responsive, fluid) ---------- */
-        h1, h2, h3, h4 {
-            font-weight: 700;
-            line-height: 1.2;
-            color: var(--text-primary);
-        }
-
-        h1 {
-            font-size: clamp(2.2rem, 8vw, 3.8rem);
-            letter-spacing: -0.02em;
-        }
-
-        h2 {
-            font-size: clamp(1.8rem, 6vw, 2.5rem);
-            letter-spacing: -0.01em;
-            margin-bottom: 1rem;
-        }
-
-        h3 {
-            font-size: clamp(1.25rem, 5vw, 1.5rem);
-        }
-
-        p {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            font-size: 1rem;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title span {
-            display: inline-block;
-            background: var(--primary-soft);
-            color: var(--primary-dark);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            margin-bottom: 1rem;
-        }
-
-        .section-title h2 {
-            margin-bottom: 0.75rem;
-        }
-
-        .section-title p {
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-        }
-
-        /* ---------- BUTTONS ---------- */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 0.9rem 2rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 1rem;
-            line-height: 1;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(37,99,235,0.2);
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(37,99,235,0.25);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--border);
-            color: var(--text-primary);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-            color: var(--primary-dark);
-        }
-
-        .btn-whatsapp {
-            background: #25D366;
-            color: white;
-        }
-
-        .btn-whatsapp:hover {
-            background: #128C7E;
-            transform: translateY(-2px);
-        }
-
-        .btn-link {
-            padding: 0;
-            background: transparent;
-            color: var(--primary);
-            font-weight: 600;
-            gap: 6px;
-        }
-
-        .btn-link i {
-            transition: transform 0.2s;
-        }
-
-        .btn-link:hover i {
-            transform: translateX(5px);
-        }
-
-        /* ---------- HEADER (mobile-first) ---------- */
-        .header {
-            position: sticky;
-            top: 0;
-            width: 100%;
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-            padding: 1rem 0;
-        }
-
-        .header-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.6rem;
-            font-weight: 800;
-            text-decoration: none;
-            color: var(--text-primary);
-        }
-
-        .logo i {
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
-
-        .logo span {
-            background: linear-gradient(145deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Mobile navigation */
-        .mobile-menu-btn {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            width: 44px;
-            height: 44px;
-            background: var(--bg-soft);
-            border: none;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            padding: 0;
-        }
-
-        .mobile-menu-btn span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--text-primary);
-            margin: 3px 0;
-            transition: var(--transition);
-            border-radius: 2px;
-        }
-
-        .mobile-menu-btn.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .mobile-menu-btn.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .mobile-menu-btn.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
-        }
-
-        .nav {
-            position: fixed;
-            top: 80px;
-            left: 0;
-            width: 100%;
-            background: white;
-            padding: 2rem;
-            border-bottom: 1px solid var(--border);
-            box-shadow: var(--shadow-md);
-            transform: translateY(-120%);
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 99;
-        }
-
-        .nav.active {
-            transform: translateY(0);
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: 1.1rem;
-            display: block;
-            padding: 0.5rem 0;
-        }
-
-        .nav-link.active {
-            color: var(--primary);
-        }
-
-        .nav .btn {
-            width: 100%;
-            justify-content: center;
-        }
-
-        /* Desktop navigation (hidden on mobile) */
-        .desktop-nav {
-            display: none;
-        }
-
-        /* ---------- HERO ---------- */
-        .hero {
-            padding: 3rem 0 4rem;
-        }
-
-        .hero-content {
-            display: grid;
-            gap: 3rem;
-        }
-
-        .hero-text {
-            text-align: center;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: var(--primary-soft);
-            color: var(--primary-dark);
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-title {
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-description {
-            font-size: 1.15rem;
-            max-width: 550px;
-            margin: 0 auto 2rem;
-        }
-
-        .hero-cta {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1;
-            margin-bottom: 0.25rem;
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-card {
-            background: var(--bg-soft);
-            border-radius: var(--radius-xl);
-            padding: 2rem;
-            width: 100%;
-            max-width: 500px;
-            border: 1px solid var(--border);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .hero-grid-item {
-            background: white;
-            padding: 1.25rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .hero-grid-item:hover {
-            border-color: var(--primary);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .hero-grid-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--primary-soft);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero-grid-item h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .hero-grid-item p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 0;
-        }
-
-        /* ---------- SERVICES ---------- */
-        .services {
-            padding: 4rem 0;
-            background: var(--bg-soft);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .service-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            border: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .service-card:hover {
-            border-color: var(--primary);
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-5px);
-        }
-
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--primary-soft);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-title {
-            margin-bottom: 0.75rem;
-        }
-
-        .service-features {
-            list-style: none;
-            margin-top: 1.5rem;
-        }
-
-        .service-features li {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 0.6rem;
-        }
-
-        .service-features i {
-            color: var(--primary);
-            font-size: 0.85rem;
-        }
-
-        /* ---------- PORTFOLIO ---------- */
-        .portfolio {
-            padding: 4rem 0;
-        }
-
-        .portfolio-filter {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .filter-btn {
-            padding: 0.6rem 1.4rem;
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 40px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.8rem;
-        }
-
-        .portfolio-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary);
-            box-shadow: var(--shadow-md);
-        }
-
-        .portfolio-image {
-            height: 200px;
-            background: linear-gradient(145deg, var(--primary-soft), #ffffff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 3rem;
-        }
-
-        .portfolio-content {
-            padding: 1.5rem;
-        }
-
-        .portfolio-category {
-            display: inline-block;
-            background: var(--primary-soft);
-            color: var(--primary-dark);
-            padding: 0.25rem 1rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-
-        .portfolio-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin: 1rem 0 1.2rem;
-        }
-
-        .tech-tag {
-            background: var(--bg-soft);
-            color: var(--text-secondary);
-            padding: 0.3rem 0.9rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        /* ---------- CTA ---------- */
-        .cta {
-            background: var(--primary-soft);
-            padding: 3rem 1.5rem;
-            border-radius: var(--radius-xl);
-            text-align: center;
-            margin: 2rem 0;
-        }
-
-        .cta h2 {
-            margin-bottom: 0.75rem;
-        }
-
-        .cta p {
-            max-width: 500px;
-            margin: 0 auto 2rem;
-        }
-
-        .cta-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* ---------- CONTACT ---------- */
-        .contact {
-            padding: 4rem 0;
-        }
-
-        .contact-grid {
-            display: grid;
-            gap: 2rem;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contact-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 1.8rem;
-            transition: var(--transition);
-        }
-
-        .contact-card:hover {
-            border-color: var(--primary);
-            box-shadow: var(--shadow-md);
-        }
-
-        .contact-icon {
-            width: 54px;
-            height: 54px;
-            background: var(--primary-soft);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .contact-detail {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 0.8rem;
-            margin-top: 1.2rem;
-        }
-
-        .social-link {
-            width: 44px;
-            height: 44px;
-            background: var(--bg-soft);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            transition: var(--transition);
-        }
-
-        .social-link:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        .contact-form {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.9rem 1.2rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            font-family: inherit;
-            font-size: 1rem;
-            background: var(--bg-soft);
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: white;
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
-        }
-
-        /* ---------- FOOTER ---------- */
-        .footer {
-            background: var(--bg-soft);
-            border-top: 1px solid var(--border);
-            padding: 3rem 0 1.5rem;
-            margin-top: 3rem;
-        }
-
-        .footer-grid {
-            display: grid;
-            gap: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .footer-brand {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.5rem;
-            font-weight: 800;
-            text-decoration: none;
-            color: var(--text-primary);
-        }
-
-        .footer-logo i {
-            color: var(--primary);
-        }
-
-        .footer-description {
-            max-width: 300px;
-            color: var(--text-muted);
-        }
-
-        .footer-title {
-            font-size: 1.1rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .footer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
-
-        .footer-link {
-            text-decoration: none;
-            color: var(--text-secondary);
-            transition: color 0.2s;
-        }
-
-        .footer-link:hover {
-            color: var(--primary);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        /* ---------- RESPONSIVE BREAKPOINTS (mobile-first) ---------- */
-        @media (min-width: 640px) {
-            .container {
-                padding: 0 32px;
-            }
-
-            .hero-cta {
-                flex-direction: row;
-                justify-content: center;
-            }
-
-            .cta-buttons {
-                flex-direction: row;
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .portfolio-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 768px) {
-            .mobile-menu-btn {
-                display: none;
-            }
-
-            .nav {
-                position: static;
-                transform: none;
-                opacity: 1;
-                visibility: visible;
-                box-shadow: none;
-                padding: 0;
-                background: transparent;
-                border-bottom: none;
-                width: auto;
-                display: flex;
-                align-items: center;
-                gap: 2rem;
-            }
-
-            .nav-links {
-                flex-direction: row;
-                margin-bottom: 0;
-                gap: 2rem;
-            }
-
-            .nav-link {
-                font-size: 1rem;
-                padding: 0;
-            }
-
-            .nav .btn {
-                width: auto;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr 1fr;
-                align-items: center;
-                gap: 2rem;
-            }
-
-            .hero-text {
-                text-align: left;
-            }
-
-            .hero-description {
-                margin: 0 0 2rem;
-            }
-
-            .hero-stats {
-                justify-content: flex-start;
-            }
-
-            .hero-cta {
-                justify-content: flex-start;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .footer-grid {
-                grid-template-columns: 2fr 1fr 1fr 1fr;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .services-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .portfolio-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (min-width: 1280px) {
-            .container {
-                padding: 0 40px;
-            }
-        }
-
-        /* ---------- UTILITIES ---------- */
-        .text-center {
-            text-align: center;
-        }
-
-        .mb-2 {
-            margin-bottom: 2rem;
-        }
-
-        /* ---------- ANIMATIONS ---------- */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade-up {
-            animation: fadeUp 0.5s ease forwards;
-        }
-
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QEVIX — Managed VPS Infrastructure</title>
+<meta name="description" content="High-performance managed VPS hosting built for developers, businesses, and growing digital projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1220;
+  --ink-soft:#4A5568;
+  --ink-mute:#7C879A;
+  --paper:#FCFCFA;
+  --panel:#FFFFFF;
+  --blue:#2451FF;
+  --blue-deep:#1636C4;
+  --cyan:#00B3BF;
+  --line:#DCE1EA;
+  --line-strong:#B9C2D1;
+  --tint:#EEF2FF;
+  --good:#16A34A;
+  --f-display:'Space Grotesk',sans-serif;
+  --f-body:'Inter',sans-serif;
+  --f-mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:56px 56px;
+  background-position:-1px -1px;
+}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;background:none;border:none;}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+.mono{font-family:var(--f-mono);}
+.tag{
+  font-family:var(--f-mono);
+  font-size:11.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--blue);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:18px;
+}
+.tag::before{content:'';width:7px;height:7px;background:var(--blue);display:inline-block;}
+
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-0.01em;color:var(--ink);}
+.h-section{font-size:clamp(26px,3.6vw,38px);font-weight:700;margin-bottom:12px;}
+.p-section{color:var(--ink-soft);font-size:16px;max-width:520px;}
+.section-head{margin-bottom:52px;}
+.section-head.center{text-align:center;display:flex;flex-direction:column;align-items:center;}
+.section-head.center .p-section{max-width:560px;}
+
+section{position:relative;}
+.rule{border-top:1px solid var(--line);}
+
+/* corner brackets — the recurring blueprint motif */
+.brackets{position:relative;}
+.brackets::before,.brackets::after,
+.brackets .bl,.brackets .br{
+  content:'';
+  position:absolute;
+  width:12px;height:12px;
+  border-color:var(--blue);
+  border-style:solid;
+  opacity:.55;
+}
+.brackets::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.brackets::after{top:-1px;right:-1px;border-width:2px 2px 0 0;}
+.brackets .bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px;}
+.brackets .br{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--f-mono);
+  font-weight:600;
+  font-size:13.5px;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:14px 24px;
+  border-radius:6px;
+  transition:all .2s ease;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--ink);
+  color:#fff;
+}
+.btn-primary:hover{background:var(--blue);transform:translateY(-2px);}
+.btn-outline{
+  background:transparent;
+  color:var(--ink);
+  border:1.5px solid var(--line-strong);
+}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
+.btn-block{width:100%;justify-content:center;}
+
+/* ===== NAV ===== */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(252,252,250,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease, box-shadow .25s ease;
+}
+header.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 2px 20px rgba(11,18,32,.05);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px;}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);font-weight:700;font-size:18px;
+}
+.logo .brk{color:var(--blue);}
+.nav-links{display:flex;align-items:center;gap:34px;}
+.nav-links a{
+  font-family:var(--f-mono);font-size:13px;color:var(--ink-soft);
+  text-transform:uppercase;letter-spacing:.03em;
+  position:relative;transition:color .2s ease;
+}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-7px;width:0;height:1px;background:var(--blue);transition:width .2s ease;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:16px;}
+.hamburger{display:none;flex-direction:column;gap:5px;width:24px;z-index:1100;}
+.hamburger span{display:block;height:2px;background:var(--ink);transition:all .3s ease;}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{
+  position:fixed;top:0;right:0;width:78%;max-width:300px;height:100vh;
+  background:var(--panel);box-shadow:-14px 0 40px rgba(11,18,32,.14);
+  z-index:1050;padding:96px 30px 30px;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;gap:26px;
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:var(--f-mono);font-size:16px;font-weight:600;text-transform:uppercase;}
+.menu-overlay{position:fixed;inset:0;background:rgba(11,18,32,.35);z-index:1040;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.menu-overlay.open{opacity:1;pointer-events:auto;}
+
+/* ===== HERO ===== */
+.hero{padding:150px 0 100px;}
+.hero-grid{display:grid;grid-template-columns:1fr .92fr;gap:56px;align-items:center;}
+.hero h1{font-size:clamp(36px,4.6vw,54px);font-weight:700;line-height:1.1;margin-bottom:20px;}
+.hero h1 em{font-style:normal;color:var(--blue);}
+.hero .lead{font-size:17px;color:var(--ink-soft);max-width:480px;margin-bottom:34px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+.readout{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);font-size:12.5px;color:var(--ink-mute);
+}
+.readout .cursor{width:7px;height:14px;background:var(--good);animation:blink 1.1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+/* schematic panel */
+.schematic{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:34px 26px;
+  aspect-ratio:1/1.02;
+}
+.schematic .cap{
+  font-family:var(--f-mono);font-size:10.5px;color:var(--ink-mute);
+  text-transform:uppercase;letter-spacing:.08em;
+  display:flex;justify-content:space-between;margin-bottom:20px;
+}
+.rack{
+  border:1.5px solid var(--ink);
+  padding:14px;
+  display:flex;flex-direction:column;gap:8px;
+  position:relative;
+}
+.rack-unit{
+  border:1px solid var(--line-strong);
+  background:var(--tint);
+  padding:9px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--f-mono);font-size:11px;color:var(--ink-soft);
+}
+.rack-unit .led{width:6px;height:6px;border-radius:50%;background:var(--good);flex-shrink:0;}
+.callout{
+  position:absolute;
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--f-mono);font-size:11px;color:var(--ink);
+  white-space:nowrap;
+}
+.callout .ln{width:34px;height:1px;background:var(--blue);position:relative;}
+.callout .ln::after{content:'';position:absolute;right:0;top:-2px;width:4px;height:4px;background:var(--blue);}
+.co-1{top:6%;left:-6%;}
+.co-2{top:30%;right:-14%;flex-direction:row-reverse;}
+.co-2 .ln::after{left:0;right:auto;}
+.co-3{bottom:22%;left:-10%;}
+.co-4{bottom:2%;right:-10%;flex-direction:row-reverse;}
+.co-4 .ln::after{left:0;right:auto;}
+
+/* ===== TRUST STRIP ===== */
+.trust{padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;}
+.trust-line{
+  font-family:var(--f-mono);font-size:13px;color:var(--ink-soft);
+  display:flex;align-items:center;flex-wrap:wrap;gap:0;
+  justify-content:center;
+}
+.trust-line span{padding:0 18px;position:relative;}
+.trust-line span:not(:last-child)::after{content:'·';position:absolute;right:-2px;color:var(--line-strong);}
+.trust-line b{color:var(--ink);font-weight:600;}
+
+/* ===== PRICING (spec sheets) ===== */
+.pricing{padding:110px 0;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.spec-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:0;
+  display:flex;flex-direction:column;
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.spec-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(36,81,255,.35);}
+.spec-card.featured{border:1.5px solid var(--blue);box-shadow:0 18px 40px -20px rgba(36,81,255,.28);}
+.spec-head{
+  padding:26px 26px 22px;
+  border-bottom:1px dashed var(--line-strong);
+  position:relative;
+}
+.spec-badge{
+  position:absolute;top:-1px;right:-1px;
+  background:var(--blue);color:#fff;
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 12px;
+}
+.spec-id{font-family:var(--f-mono);font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.spec-name{font-family:var(--f-display);font-size:21px;font-weight:700;margin-bottom:14px;}
+.spec-price{font-family:var(--f-mono);font-size:34px;font-weight:700;color:var(--ink);}
+.spec-price span{font-size:14px;color:var(--ink-mute);font-weight:500;}
+.spec-body{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1;}
+.spec-rows{display:flex;flex-direction:column;gap:0;margin-bottom:26px;flex:1;}
+.spec-row{
+  display:flex;align-items:baseline;gap:8px;
+  padding:9px 0;
+  border-bottom:1px dotted var(--line-strong);
+  font-size:13.5px;
+}
+.spec-row:last-child{border-bottom:none;}
+.spec-row .k{color:var(--ink-mute);font-family:var(--f-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;}
+.spec-row .leader{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px);}
+.spec-row .v{font-family:var(--f-mono);font-weight:600;color:var(--ink);white-space:nowrap;}
+
+/* ===== FEATURES ===== */
+.features{padding:110px 0;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.feat-card{background:var(--panel);padding:34px 30px;transition:background .2s ease;}
+.feat-card:hover{background:var(--tint);}
+.feat-num{font-family:var(--f-mono);font-size:11px;color:var(--blue);margin-bottom:16px;letter-spacing:.05em;}
+.feat-card h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+.feat-card p{font-size:14px;color:var(--ink-soft);}
+
+/* ===== INFRA DIAGRAM ===== */
+.infra{padding:110px 0;}
+.infra-panel{
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:56px 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  position:relative;
+}
+.infra-node{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:2;}
+.infra-box{
+  width:64px;height:64px;
+  border:1.5px solid var(--ink);
+  background:var(--panel);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--blue);
+  position:relative;
+}
+.infra-node span{font-family:var(--f-mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:center;}
+.infra-conn{flex:1;height:1px;background-image:linear-gradient(90deg,var(--line-strong) 0 6px, transparent 6px 12px);background-size:12px 1px;position:relative;margin:0 4px;top:-26px;}
+.infra-conn .dot{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:travel 2.6s linear infinite;}
+@keyframes travel{0%{left:0;opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{left:97%;opacity:0;}}
+
+/* ===== PROCESS ===== */
+.process{padding:110px 0;}
+.process-track{position:relative;padding-top:6px;}
+.process-line{position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-strong);}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative;}
+.process-step{padding-top:28px;position:relative;}
+.process-step::before{content:'';position:absolute;top:-4px;left:0;width:9px;height:9px;background:var(--blue);transform:rotate(45deg);}
+.process-tag{font-family:var(--f-mono);font-size:11.5px;color:var(--blue);letter-spacing:.06em;margin-bottom:12px;}
+.process-step h3{font-size:19px;font-weight:700;margin-bottom:8px;}
+.process-step p{font-size:14px;color:var(--ink-soft);}
+
+/* ===== COMPARISON ===== */
+.compare{padding:110px 0;}
+.table-frame{border:1px solid var(--line);overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:600px;}
+thead th{
+  font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--ink-mute);font-weight:600;padding:18px 22px;text-align:left;
+  border-bottom:1px solid var(--line);background:var(--panel);
+}
+thead th:not(:first-child){text-align:center;}
+tbody td{padding:14px 22px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--line);font-family:var(--f-mono);}
+tbody td:first-child{font-weight:600;color:var(--ink);font-family:var(--f-body);}
+tbody td:not(:first-child){text-align:center;}
+tbody tr:last-child td{border-bottom:none;}
+.col-hl{background:var(--tint);}
+th.col-hl{border-bottom:1.5px solid var(--blue);}
+
+/* ===== FAQ ===== */
+.faq{padding:110px 0;}
+.faq-list{max-width:760px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item:first-child{border-top:1px solid var(--line);}
+.faq-q{display:flex;align-items:center;gap:16px;padding:22px 4px;cursor:pointer;}
+.faq-q .qid{font-family:var(--f-mono);font-size:12px;color:var(--blue);flex-shrink:0;width:30px;}
+.faq-q .qt{font-weight:600;font-size:15.5px;flex:1;}
+.faq-q .plus{font-family:var(--f-mono);font-size:16px;color:var(--ink-mute);transition:transform .25s ease;flex-shrink:0;}
+.faq-item.open .plus{transform:rotate(45deg);color:var(--blue);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a-inner{padding:0 4px 22px 46px;font-size:14px;color:var(--ink-soft);max-width:600px;}
+
+/* ===== FINAL CTA ===== */
+.final{padding:100px 0;}
+.final-panel{
+  border:1px solid var(--line);
+  background:var(--tint);
+  padding:70px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.final-panel::before,.final-panel::after{
+  content:'';position:absolute;width:16px;height:16px;border-color:var(--blue);border-style:solid;opacity:.5;
+}
+.final-panel::before{top:16px;left:16px;border-width:2px 0 0 2px;}
+.final-panel::after{bottom:16px;right:16px;border-width:0 2px 2px 0;}
+.final h2{font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:14px;}
+.final p{color:var(--ink-soft);max-width:480px;margin:0 auto 30px;}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--line);padding:64px 0 28px;}
+.footer-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px;}
+.footer-tag{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-mute);margin-top:14px;max-width:220px;}
+.footer-col h4{font-family:var(--f-mono);font-size:11.5px;color:var(--blue);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;}
+.footer-col h4::before{content:'// ';color:var(--ink-mute);}
+.footer-col ul{display:flex;flex-direction:column;gap:11px;}
+.footer-col a{font-size:14px;color:var(--ink-soft);transition:color .2s ease;}
+.footer-col a:hover{color:var(--blue);}
+.footer-bottom{border-top:1px solid var(--line);padding-top:24px;text-align:center;font-family:var(--f-mono);font-size:12px;color:var(--ink-mute);}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(11,18,32,.5);backdrop-filter:blur(3px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease;padding:20px;}
+.modal-overlay.open{opacity:1;pointer-events:auto;}
+.modal-box{background:var(--panel);border:1px solid var(--line);padding:38px;max-width:420px;width:100%;transform:translateY(16px);transition:transform .3s cubic-bezier(.4,0,.2,1);position:relative;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-close{position:absolute;top:16px;right:16px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--ink-mute);border:1px solid var(--line);transition:all .2s ease;}
+.modal-close:hover{border-color:var(--blue);color:var(--blue);}
+.modal-box .tag{margin-bottom:14px;}
+.modal-box h3{font-size:22px;font-weight:700;margin-bottom:8px;}
+.modal-box p{font-size:14px;color:var(--ink-soft);margin-bottom:26px;}
+.contact-options{display:flex;flex-direction:column;gap:10px;}
+.contact-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);transition:all .2s ease;}
+.contact-opt:hover{border-color:var(--blue);background:var(--tint);transform:translateX(3px);}
+.contact-opt .ic{width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;}
+.ic.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);}
+.ic.tg{background:#26A5E4;}
+.ic.wa{background:#25D366;}
+.contact-opt .on{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.05em;}
+.contact-opt .oh{font-weight:700;font-size:14.5px;color:var(--ink);}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .schematic{max-width:420px;margin:0 auto;order:-1;}
+  .pricing-grid,.feat-grid{grid-template-columns:repeat(2,1fr) !important;}
+  .process-grid{grid-template-columns:1fr;gap:0;}
+  .process-line{display:none;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-links,.nav-cta .btn-primary{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:130px 0 60px;}
+  .hero-actions{flex-direction:column;}
+  .hero-actions .btn{width:100%;}
+  .pricing-grid,.feat-grid{grid-template-columns:1fr !important;}
+  .infra-panel{flex-direction:column;padding:40px 24px;}
+  .infra-conn{width:1px;height:44px;top:0;margin:0;background-image:linear-gradient(180deg,var(--line-strong) 0 6px, transparent 6px 12px);background-size:1px 12px;}
+  .infra-conn .dot{animation:travelv 2.6s linear infinite;left:-3px;}
+  @keyframes travelv{0%{top:0;opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{top:96%;opacity:0;}}
+  .footer-top{grid-template-columns:1fr;gap:30px;}
+  table{min-width:520px;}
+  .final-panel{padding:50px 24px;}
+  body{background-size:36px 36px;}
+}
+@media (max-width:425px){
+  .wrap{padding:0 18px;}
+  .trust-line span{padding:0 10px;font-size:11.5px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container header-container">
-            <a href="#home" class="logo">
-                <i class="fas fa-bolt"></i>
-                <span>Qevix</span>
-            </a>
-            
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
 
-            <nav class="nav" id="mainNav">
-                <ul class="nav-links">
-                    <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#portfolio" class="nav-link">Work</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-                <a href="https://wa.me/917561059859" target="_blank" class="btn btn-whatsapp">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
-            </nav>
+<header class="nav" id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#home" class="logo"><span class="brk">[</span>Q<span class="brk">]</span>&nbsp;QEVIX</a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#vps">VPS</a>
+      <a href="#features">Features</a>
+      <a href="#why">Infrastructure</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-primary" onclick="openModal()">Get VPS →</button>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#vps" onclick="toggleMenu()">VPS</a>
+  <a href="#features" onclick="toggleMenu()">Features</a>
+  <a href="#why" onclick="toggleMenu()">Infrastructure</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <button class="btn btn-primary btn-block" onclick="openModal();toggleMenu()">Get VPS →</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="tag">Managed VPS / Since Deployment</div>
+      <h1>Server infrastructure,<br>specified <em>precisely.</em></h1>
+      <p class="lead">Managed VPS hosting built for developers, businesses, and growing digital projects — every plan documented down to the core, gigabyte, and IP.</p>
+      <div class="hero-actions">
+        <a href="#vps" class="btn btn-primary">View VPS Plans →</a>
+        <button class="btn btn-outline" onclick="openModal()">Contact QEVIX</button>
+      </div>
+      <div class="readout"><span class="cursor"></span> uptime.log — 99.9% over trailing 30 days</div>
+    </div>
+
+    <div class="schematic brackets">
+      <span class="bl"></span><span class="br"></span>
+      <div class="cap"><span>FIG. 01 — VPS INSTANCE</span><span>1:1</span></div>
+      <div class="rack">
+        <div class="rack-unit"><span>vCPU — allocated</span><span class="led"></span></div>
+        <div class="rack-unit"><span>RAM — allocated</span><span class="led"></span></div>
+        <div class="rack-unit"><span>NVMe SSD — mounted</span><span class="led"></span></div>
+        <div class="rack-unit"><span>Dedicated IP — bound</span><span class="led"></span></div>
+        <div class="rack-unit"><span>Network — active</span><span class="led"></span></div>
+      </div>
+      <div class="callout co-1"><span class="ln"></span>2–6H DEPLOY</div>
+      <div class="callout co-2"><span class="ln"></span>99.9% SLA</div>
+      <div class="callout co-3"><span class="ln"></span>MANAGED</div>
+      <div class="callout co-4"><span class="ln"></span>PRIORITY SUPPORT</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-line mono">
+      <span><b>99.9%</b> Uptime</span>
+      <span><b>NVMe</b> SSD</span>
+      <span><b>Dedicated</b> IP</span>
+      <span><b>2–6H</b> Delivery</span>
+      <span><b>Priority</b> Support</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="vps">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="tag">Pricing / Spec Sheet</div>
+      <h2 class="h-section">Choose your VPS</h2>
+      <p class="p-section">Three configurations. No hidden line items — everything the plan includes is listed below.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="spec-card reveal">
+        <div class="spec-head">
+          <div class="spec-id">SPEC-01</div>
+          <div class="spec-name">Mini VPS</div>
+          <div class="spec-price">₹333<span> /mo</span></div>
         </div>
-    </header>
-
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <div class="hero-text animate-fade-up">
-                        <span class="hero-tag">⚡ DIGITAL SOLUTIONS</span>
-                        <h1 class="hero-title">
-                            Smart Digital Solutions for <span style="color: var(--primary);">Modern Businesses</span>
-                        </h1>
-                        <p class="hero-description">
-                            We craft high-performance websites, apps, and software that drive growth and deliver exceptional user experiences.
-                        </p>
-                        <div class="hero-cta">
-                            <a href="#contact" class="btn btn-primary">
-                                <i class="fas fa-rocket"></i> Start a Project
-                            </a>
-                            <a href="#portfolio" class="btn btn-outline">
-                                <i class="fas fa-eye"></i> View Portfolio
-                            </a>
-                        </div>
-                        <div class="hero-stats">
-                            <div class="stat-item">
-                                <span class="stat-number">50+</span>
-                                <span class="stat-label">Projects</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">100%</span>
-                                <span class="stat-label">Satisfaction</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">24/7</span>
-                                <span class="stat-label">Support</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="hero-visual animate-fade-up delay-1">
-                        <div class="hero-card">
-                            <div class="hero-grid">
-                                <div class="hero-grid-item">
-                                    <div class="hero-grid-icon">
-                                        <i class="fas fa-code"></i>
-                                    </div>
-                                    <h4>Web Dev</h4>
-                                    <p>Responsive & SEO</p>
-                                </div>
-                                <div class="hero-grid-item">
-                                    <div class="hero-grid-icon">
-                                        <i class="fas fa-mobile-alt"></i>
-                                    </div>
-                                    <h4>App Dev</h4>
-                                    <p>Android & Web</p>
-                                </div>
-                                <div class="hero-grid-item">
-                                    <div class="hero-grid-icon">
-                                        <i class="fas fa-laptop-code"></i>
-                                    </div>
-                                    <h4>Software</h4>
-                                    <p>Custom solutions</p>
-                                </div>
-                                <div class="hero-grid-item">
-                                    <div class="hero-grid-icon">
-                                        <i class="fas fa-paint-brush"></i>
-                                    </div>
-                                    <h4>Graphic</h4>
-                                    <p>Branding & UI</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Services Section -->
-        <section id="services" class="services">
-            <div class="container">
-                <div class="section-title animate-fade-up">
-                    <span>OUR SERVICES</span>
-                    <h2>What We Do Best</h2>
-                    <p>End-to-end digital solutions tailored to your business needs.</p>
-                </div>
-                <div class="services-grid">
-                    <div class="service-card animate-fade-up delay-1">
-                        <div class="service-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h3 class="service-title">Web Development</h3>
-                        <p class="text-muted">Responsive, fast & SEO-friendly websites with modern UI/UX.</p>
-                        <ul class="service-features">
-                            <li><i class="fas fa-check-circle"></i> Responsive design</li>
-                            <li><i class="fas fa-check-circle"></i> Modern UI/UX</li>
-                            <li><i class="fas fa-check-circle"></i> SEO optimized</li>
-                        </ul>
-                    </div>
-                    <div class="service-card animate-fade-up delay-2">
-                        <div class="service-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h3 class="service-title">App Development</h3>
-                        <p>Scalable, secure Android & web apps for your business.</p>
-                        <ul class="service-features">
-                            <li><i class="fas fa-check-circle"></i> Android & Web apps</li>
-                            <li><i class="fas fa-check-circle"></i> Secure & scalable</li>
-                            <li><i class="fas fa-check-circle"></i> Real-time features</li>
-                        </ul>
-                    </div>
-                    <div class="service-card animate-fade-up delay-3">
-                        <div class="service-icon">
-                            <i class="fas fa-laptop-code"></i>
-                        </div>
-                        <h3 class="service-title">Software Development</h3>
-                        <p>Custom business software and automation solutions.</p>
-                        <ul class="service-features">
-                            <li><i class="fas fa-check-circle"></i> Custom CRM/ERP</li>
-                            <li><i class="fas fa-check-circle"></i> Workflow automation</li>
-                            <li><i class="fas fa-check-circle"></i> Cloud integration</li>
-                        </ul>
-                    </div>
-                    <div class="service-card animate-fade-up delay-1">
-                        <div class="service-icon">
-                            <i class="fas fa-paint-brush"></i>
-                        </div>
-                        <h3 class="service-title">Graphic Design</h3>
-                        <p>Branding, logos, and creatives that stand out.</p>
-                        <ul class="service-features">
-                            <li><i class="fas fa-check-circle"></i> Brand identity</li>
-                            <li><i class="fas fa-check-circle"></i> Social media creatives</li>
-                            <li><i class="fas fa-check-circle"></i> Print & digital</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="portfolio">
-            <div class="container">
-                <div class="section-title animate-fade-up">
-                    <span>RECENT WORK</span>
-                    <h2>Projects We're Proud Of</h2>
-                    <p>Real solutions for real businesses — crafted with care.</p>
-                </div>
-                <div class="portfolio-filter">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="web">Web Design</button>
-                    <button class="filter-btn" data-filter="bot">Bot Dev</button>
-                </div>
-                <div class="portfolio-grid" id="portfolioGrid">
-                    <!-- Project 1 -->
-                    <div class="portfolio-card" data-category="web">
-                        <div class="portfolio-image">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="portfolio-content">
-                            <span class="portfolio-category">Web Design</span>
-                            <h3>Manhaj Web College</h3>
-                            <p class="text-muted" style="margin-bottom: 0.5rem;">College website, responsive, modern UI/UX.</p>
-                            <div class="portfolio-tech">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">JS</span>
-                                <span class="tech-tag">Tailwind</span>
-                            </div>
-                            <a href="#" class="btn btn-link" style="margin-top: 1rem;">
-                                View project <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Project 2 -->
-                    <div class="portfolio-card" data-category="web">
-                        <div class="portfolio-image">
-                            <i class="fas fa-calendar-alt"></i>
-                        </div>
-                        <div class="portfolio-content">
-                            <span class="portfolio-category">Web Design</span>
-                            <h3>Insanova Fest</h3>
-                            <p class="text-muted">Art fest management with event scheduling.</p>
-                            <div class="portfolio-tech">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">JS</span>
-                                <span class="tech-tag">Responsive</span>
-                            </div>
-                            <a href="#" class="btn btn-link">
-                                View project <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Project 3 -->
-                    <div class="portfolio-card" data-category="bot">
-                        <div class="portfolio-image">
-                            <i class="fab fa-telegram"></i>
-                        </div>
-                        <div class="portfolio-content">
-                            <span class="portfolio-category">Bot Development</span>
-                            <h3>Telegram Bot Suite</h3>
-                            <p class="text-muted">Automation bots for communities.</p>
-                            <div class="portfolio-tech">
-                                <span class="tech-tag">PHP</span>
-                                <span class="tech-tag">APIs</span>
-                                <span class="tech-tag">Webhooks</span>
-                            </div>
-                            <a href="#" class="btn btn-link">
-                                View project <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Project 4 -->
-                    <div class="portfolio-card" data-category="web">
-                        <div class="portfolio-image">
-                            <i class="fas fa-language"></i>
-                        </div>
-                        <div class="portfolio-content">
-                            <span class="portfolio-category">Web Development</span>
-                            <h3>Logos House of Languages</h3>
-                            <p class="text-muted">Website for a language institute.</p>
-                            <div class="portfolio-tech">
-                                <span class="tech-tag">HTML</span>
-                                <span class="tech-tag">CSS</span>
-                                <span class="tech-tag">JS</span>
-                            </div>
-                            <a href="#" class="btn btn-link">
-                                View project <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Banner -->
-        <div class="container">
-            <div class="cta animate-fade-up">
-                <h2>Ready to bring your idea to life?</h2>
-                <p>Get a free quote and timeline within 24 hours.</p>
-                <div class="cta-buttons">
-                    <a href="https://wa.me/917561059859" target="_blank" class="btn btn-whatsapp">
-                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                    </a>
-                    <a href="mailto:connect.qevix@gmail.com" class="btn btn-outline">
-                        <i class="fas fa-envelope"></i> Email Us
-                    </a>
-                </div>
-            </div>
+        <div class="spec-body">
+          <div class="spec-rows">
+            <div class="spec-row"><span class="k">vCPU</span><span class="leader"></span><span class="v">1 Core</span></div>
+            <div class="spec-row"><span class="k">RAM</span><span class="leader"></span><span class="v">1GB</span></div>
+            <div class="spec-row"><span class="k">Storage</span><span class="leader"></span><span class="v">20GB NVMe</span></div>
+            <div class="spec-row"><span class="k">Bandwidth</span><span class="leader"></span><span class="v">300GB</span></div>
+            <div class="spec-row"><span class="k">IP</span><span class="leader"></span><span class="v">1 Dedicated</span></div>
+            <div class="spec-row"><span class="k">Delivery</span><span class="leader"></span><span class="v">2–6 Hrs</span></div>
+            <div class="spec-row"><span class="k">Uptime</span><span class="leader"></span><span class="v">99.9%</span></div>
+            <div class="spec-row"><span class="k">Access</span><span class="leader"></span><span class="v">Managed</span></div>
+            <div class="spec-row"><span class="k">Support</span><span class="leader"></span><span class="v">Priority</span></div>
+          </div>
+          <button class="btn btn-outline btn-block" onclick="openModal()">Contact to Buy</button>
         </div>
+      </div>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <div class="section-title animate-fade-up">
-                    <span>GET IN TOUCH</span>
-                    <h2>Let's work together</h2>
-                    <p>Have a project in mind? We'd love to hear about it.</p>
-                </div>
-                <div class="contact-grid">
-                    <div class="contact-info">
-                        <div class="contact-card animate-fade-up delay-1">
-                            <div class="contact-icon">
-                                <i class="fab fa-whatsapp"></i>
-                            </div>
-                            <h3 class="contact-detail">+91 75610 59859</h3>
-                            <p class="text-muted">Quick response — usually within minutes</p>
-                            <div style="margin-top: 1.2rem;">
-                                <a href="https://wa.me/917561059859" target="_blank" class="btn btn-whatsapp">
-                                    <i class="fab fa-whatsapp"></i> Message now
-                                </a>
-                            </div>
-                        </div>
-                        <div class="contact-card animate-fade-up delay-2">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <h3 class="contact-detail">connect.qevix@gmail.com</h3>
-                            <p class="text-muted">We reply within 24 hours</p>
-                            <div style="margin-top: 1.2rem;">
-                                <a href="mailto:connect.qevix@gmail.com" class="btn btn-outline">
-                                    <i class="fas fa-paper-plane"></i> Send email
-                                </a>
-                            </div>
-                        </div>
-                        <div class="contact-card animate-fade-up delay-3">
-                            <div class="contact-icon">
-                                <i class="fas fa-share-alt"></i>
-                            </div>
-                            <h3 class="contact-detail">Connect with us</h3>
-                            <p class="text-muted">Follow for updates and insights</p>
-                            <div class="social-links">
-                                <a href="https://instagram.com/qevix.in" target="_blank" class="social-link">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="https://facebook.com/qevix.in" target="_blank" class="social-link">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                                <a href="https://twitter.com/qevix.in" target="_blank" class="social-link">
-                                    <i class="fab fa-twitter"></i>
-                                </a>
-                                <a href="#" class="social-link">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-form animate-fade-up">
-                        <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Send a message</h3>
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name" class="form-label">Full name *</label>
-                                <input type="text" class="form-control" id="name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email address *</label>
-                                <input type="email" class="form-control" id="email" placeholder="john@company.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="service" class="form-label">Service needed *</label>
-                                <select class="form-control" id="service" required>
-                                    <option value="" disabled selected>Select a service</option>
-                                    <option value="web">Web Development</option>
-                                    <option value="app">App Development</option>
-                                    <option value="software">Software Development</option>
-                                    <option value="design">Graphic Design</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="message" class="form-label">Project details *</label>
-                                <textarea class="form-control" id="message" rows="5" placeholder="Tell us about your project, timeline, and budget..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">
-                                <i class="fas fa-paper-plane"></i> Send request
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#home" class="footer-logo">
-                        <i class="fas fa-bolt"></i>
-                        <span>Qevix</span>
-                    </a>
-                    <p class="footer-description">
-                        Smart Digital Solutions for Modern Businesses. We transform ideas into powerful digital experiences.
-                    </p>
-                    <div class="social-links" style="margin-top: 0.5rem;">
-                        <a href="https://instagram.com/qevix.in" target="_blank" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://facebook.com/qevix.in" target="_blank" class="social-link">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="https://twitter.com/qevix.in" target="_blank" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="footer-title">Company</h4>
-                    <ul class="footer-links">
-                        <li><a href="#home" class="footer-link">Home</a></li>
-                        <li><a href="#services" class="footer-link">Services</a></li>
-                        <li><a href="#portfolio" class="footer-link">Portfolio</a></li>
-                        <li><a href="#contact" class="footer-link">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-title">Services</h4>
-                    <ul class="footer-links">
-                        <li><a href="#services" class="footer-link">Web Development</a></li>
-                        <li><a href="#services" class="footer-link">App Development</a></li>
-                        <li><a href="#services" class="footer-link">Software Development</a></li>
-                        <li><a href="#services" class="footer-link">Graphic Design</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-title">Contact</h4>
-                    <ul class="footer-links">
-                        <li><span style="color: var(--text-secondary);">+91 75610 59859</span></li>
-                        <li><span style="color: var(--text-secondary);">connect.qevix@gmail.com</span></li>
-                        <li><a href="https://qevix.in" target="_blank" class="footer-link">qevix.in</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear"></span> Qevix Digital Solutions. All rights reserved.</p>
-            </div>
+      <div class="spec-card reveal" style="transition-delay:.08s">
+        <div class="spec-head">
+          <div class="spec-id">SPEC-02</div>
+          <div class="spec-name">Baby VPS</div>
+          <div class="spec-price">₹399<span> /mo</span></div>
         </div>
-    </footer>
+        <div class="spec-body">
+          <div class="spec-rows">
+            <div class="spec-row"><span class="k">vCPU</span><span class="leader"></span><span class="v">1 Core</span></div>
+            <div class="spec-row"><span class="k">RAM</span><span class="leader"></span><span class="v">2GB</span></div>
+            <div class="spec-row"><span class="k">Storage</span><span class="leader"></span><span class="v">30GB NVMe</span></div>
+            <div class="spec-row"><span class="k">Bandwidth</span><span class="leader"></span><span class="v">1TB</span></div>
+            <div class="spec-row"><span class="k">IP</span><span class="leader"></span><span class="v">1 Dedicated</span></div>
+            <div class="spec-row"><span class="k">Delivery</span><span class="leader"></span><span class="v">2–6 Hrs</span></div>
+            <div class="spec-row"><span class="k">Uptime</span><span class="leader"></span><span class="v">99.9%</span></div>
+            <div class="spec-row"><span class="k">Access</span><span class="leader"></span><span class="v">Managed</span></div>
+            <div class="spec-row"><span class="k">Support</span><span class="leader"></span><span class="v">Priority</span></div>
+          </div>
+          <button class="btn btn-outline btn-block" onclick="openModal()">Contact to Buy</button>
+        </div>
+      </div>
 
-    <script>
-        // Mobile menu toggle
-        const mobileBtn = document.getElementById('mobileMenuBtn');
-        const nav = document.getElementById('mainNav');
+      <div class="spec-card featured reveal" style="transition-delay:.16s">
+        <div class="spec-head">
+          <span class="spec-badge">Best Value</span>
+          <div class="spec-id">SPEC-03</div>
+          <div class="spec-name">Starter VPS</div>
+          <div class="spec-price">₹599<span> /mo</span></div>
+        </div>
+        <div class="spec-body">
+          <div class="spec-rows">
+            <div class="spec-row"><span class="k">vCPU</span><span class="leader"></span><span class="v">2 Cores</span></div>
+            <div class="spec-row"><span class="k">RAM</span><span class="leader"></span><span class="v">4GB</span></div>
+            <div class="spec-row"><span class="k">Storage</span><span class="leader"></span><span class="v">50GB NVMe</span></div>
+            <div class="spec-row"><span class="k">Bandwidth</span><span class="leader"></span><span class="v">4TB</span></div>
+            <div class="spec-row"><span class="k">IP</span><span class="leader"></span><span class="v">1 Dedicated</span></div>
+            <div class="spec-row"><span class="k">Delivery</span><span class="leader"></span><span class="v">2–6 Hrs</span></div>
+            <div class="spec-row"><span class="k">Uptime</span><span class="leader"></span><span class="v">99.9%</span></div>
+            <div class="spec-row"><span class="k">Access</span><span class="leader"></span><span class="v">Managed</span></div>
+            <div class="spec-row"><span class="k">Support</span><span class="leader"></span><span class="v">Priority</span></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="openModal()">Contact to Buy</button>
+        </div>
+      </div>
 
-        mobileBtn.addEventListener('click', function() {
-            this.classList.toggle('active');
-            nav.classList.toggle('active');
-        });
+    </div>
+  </div>
+</section>
 
-        // Close menu on link click
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileBtn.classList.remove('active');
-                nav.classList.remove('active');
-            });
-        });
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="tag">Capabilities</div>
+      <h2 class="h-section">Why QEVIX</h2>
+      <p class="p-section">Six commitments that apply to every plan, without exception.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card"><div class="feat-num">F.01</div><h3>High Performance</h3><p>NVMe-powered infrastructure designed for responsive websites and applications.</p></div>
+      <div class="feat-card"><div class="feat-num">F.02</div><h3>Managed VPS</h3><p>Receive your VPS credentials and manage your server with QEVIX support.</p></div>
+      <div class="feat-card"><div class="feat-num">F.03</div><h3>99.9% Uptime</h3><p>Reliable infrastructure designed for high availability.</p></div>
+      <div class="feat-card"><div class="feat-num">F.04</div><h3>Dedicated IP</h3><p>Every listed VPS plan includes one dedicated IP.</p></div>
+      <div class="feat-card"><div class="feat-num">F.05</div><h3>Fast Delivery</h3><p>VPS delivery within 2–6 hours.</p></div>
+      <div class="feat-card"><div class="feat-num">F.06</div><h3>Priority Support</h3><p>Get priority assistance when you need it.</p></div>
+    </div>
+  </div>
+</section>
 
-        // Set current year in footer
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+<!-- INFRASTRUCTURE -->
+<section class="infra" id="why">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="tag">Path / Traceroute</div>
+      <h2 class="h-section">One short, monitored path</h2>
+      <p class="p-section">From the open internet to your live application — nothing unnecessary in between.</p>
+    </div>
+    <div class="infra-panel reveal">
+      <div class="infra-node">
+        <div class="infra-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2 2 3 5 3 8s-1 6-3 8c-2-2-3-5-3-8s1-6 3-8z" stroke="currentColor" stroke-width="1.3"/></svg></div>
+        <span>Internet</span>
+      </div>
+      <div class="infra-conn"><div class="dot"></div></div>
+      <div class="infra-node">
+        <div class="infra-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 17a3.5 3.5 0 010-7 4.5 4.5 0 018.6-1.3A3.5 3.5 0 0117 17H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <span>QEVIX Cloud</span>
+      </div>
+      <div class="infra-conn"><div class="dot" style="animation-delay:.6s"></div></div>
+      <div class="infra-node">
+        <div class="infra-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="6" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="14" width="16" height="6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <span>Your VPS</span>
+      </div>
+      <div class="infra-conn"><div class="dot" style="animation-delay:1.2s"></div></div>
+      <div class="infra-node">
+        <div class="infra-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <span>Website / App</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Portfolio filter
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const portfolioItems = document.querySelectorAll('.portfolio-card');
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="tag">Sequence</div>
+      <h2 class="h-section">How it works</h2>
+      <p class="p-section">Three ordered steps — nothing happens out of sequence.</p>
+    </div>
+    <div class="process-track reveal">
+      <div class="process-line"></div>
+      <div class="process-grid">
+        <div class="process-step"><div class="process-tag">Step 01</div><h3>Choose your VPS</h3><p>Select the VPS plan that fits your requirements.</p></div>
+        <div class="process-step"><div class="process-tag">Step 02</div><h3>Contact QEVIX</h3><p>Contact us through Instagram, Telegram, or WhatsApp.</p></div>
+        <div class="process-step"><div class="process-tag">Step 03</div><h3>Get your VPS</h3><p>After confirmation, your VPS will be prepared and credentials will be provided.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                
-                const filter = this.dataset.filter;
+<!-- COMPARISON -->
+<section class="compare">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="tag">Reference Table</div>
+      <h2 class="h-section">Compare plans</h2>
+      <p class="p-section">Every spec, side by side.</p>
+    </div>
+    <div class="table-frame reveal">
+      <table>
+        <thead><tr><th>Feature</th><th>Mini</th><th>Baby</th><th class="col-hl">Starter</th></tr></thead>
+        <tbody>
+          <tr><td>vCPU</td><td>1</td><td>1</td><td class="col-hl">2</td></tr>
+          <tr><td>RAM</td><td>1GB</td><td>2GB</td><td class="col-hl">4GB</td></tr>
+          <tr><td>NVMe Storage</td><td>20GB</td><td>30GB</td><td class="col-hl">50GB</td></tr>
+          <tr><td>Bandwidth</td><td>300GB</td><td>1TB</td><td class="col-hl">4TB</td></tr>
+          <tr><td>Dedicated IP</td><td>Yes</td><td>Yes</td><td class="col-hl">Yes</td></tr>
+          <tr><td>Delivery</td><td>2–6H</td><td>2–6H</td><td class="col-hl">2–6H</td></tr>
+          <tr><td>Uptime</td><td>99.9%</td><td>99.9%</td><td class="col-hl">99.9%</td></tr>
+          <tr><td>Managed</td><td>Yes</td><td>Yes</td><td class="col-hl">Yes</td></tr>
+          <tr><td>Support</td><td>Priority</td><td>Priority</td><td class="col-hl">Priority</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-                portfolioItems.forEach(item => {
-                    if (filter === 'all' || item.dataset.category === filter) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
-                    }
-                });
-            });
-        });
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="tag">FAQ</div>
+      <h2 class="h-section">Questions, answered</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="qid mono">Q01</span><span class="qt">What is a VPS?</span><span class="plus">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">A VPS (Virtual Private Server) is a dedicated slice of server resources — CPU, RAM, and storage — isolated from other users, giving you full control similar to a private server.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="qid mono">Q02</span><span class="qt">How quickly will I receive my VPS?</span><span class="plus">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Most orders are delivered within 2–6 hours after your purchase is confirmed.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="qid mono">Q03</span><span class="qt">Is the VPS managed?</span><span class="plus">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Every plan is managed — you'll receive your credentials along with QEVIX support whenever you need it.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="qid mono">Q04</span><span class="qt">Do the plans include a dedicated IP?</span><span class="plus">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, every listed VPS plan comes with one dedicated IP address included.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="qid mono">Q05</span><span class="qt">What is the uptime guarantee?</span><span class="plus">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">All QEVIX VPS plans are backed by a 99.9% uptime guarantee.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span class="qid mono">Q06</span><span class="qt">How can I order a VPS?</span><span class="plus">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Choose the plan that fits your needs, then contact QEVIX through Instagram, Telegram, or WhatsApp to complete your order.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Simple form submission (demo)
-        const contactForm = document.getElementById('contactForm');
-        if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const btn = this.querySelector('button[type="submit"]');
-                const original = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Message sent!';
-                btn.style.background = '#10B981';
-                btn.disabled = true;
+<!-- FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="final-panel reveal">
+      <div class="tag" style="justify-content:center;">Deploy</div>
+      <h2>Ready to power your next project?</h2>
+      <p>Deploy with QEVIX and get reliable VPS infrastructure backed by priority support.</p>
+      <button class="btn btn-primary" onclick="openModal()">Get Your VPS →</button>
+    </div>
+  </div>
+</section>
 
-                setTimeout(() => {
-                    this.reset();
-                    btn.innerHTML = original;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                }, 3000);
-            });
-        }
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#home" class="logo"><span class="brk">[</span>Q<span class="brk">]</span>&nbsp;QEVIX</a>
+        <p class="footer-tag">Powering your digital future.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul><li><a href="#vps">VPS Hosting</a></li><li><a href="#vps">Managed VPS</a></li><li><a href="#why">Cloud Infrastructure</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="#why">About</a></li><li><a href="#features">Features</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://instagram.com/Qevix_Cloud" target="_blank" rel="noopener">Instagram — @Qevix_Cloud</a></li>
+          <li><a href="https://t.me/QevixCloud" target="_blank" rel="noopener">Telegram — @QevixCloud</a></li>
+          <li><a href="https://wa.me/917561059859" target="_blank" rel="noopener">WhatsApp — 7561059859</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 QEVIX. All rights reserved.</div>
+  </div>
+</footer>
 
-        // Active nav link on scroll
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalBackdrop(event)">
+  <div class="modal-box">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div class="tag">Contact</div>
+    <h3>Ready to get your VPS?</h3>
+    <p>Choose your preferred way to contact QEVIX and we'll help you get started.</p>
+    <div class="contact-options">
+      <a class="contact-opt" href="https://instagram.com/Qevix_Cloud" target="_blank" rel="noopener">
+        <div class="ic ig"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1" fill="white"/></svg></div>
+        <div><div class="on">Instagram</div><div class="oh">@Qevix_Cloud</div></div>
+      </a>
+      <a class="contact-opt" href="https://t.me/QevixCloud" target="_blank" rel="noopener">
+        <div class="ic tg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 3L2 10.5l6 2 2.5 6.5 3-4 5.5 4L21 3z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><div class="on">Telegram</div><div class="oh">@QevixCloud</div></div>
+      </a>
+      <a class="contact-opt" href="https://wa.me/917561059859" target="_blank" rel="noopener">
+        <div class="ic wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 10-14.7 4.4L4 20l3.7-1.3A8 8 0 0020 12z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><div class="on">WhatsApp</div><div class="oh">7561059859</div></div>
+      </a>
+    </div>
+  </div>
+</div>
 
-        function setActiveLink() {
-            let scrollY = window.scrollY + 100;
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>10));
 
-                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${sectionId}`) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-        }
+const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),menuOverlay=document.getElementById('menuOverlay');
+function toggleMenu(){hamburger.classList.toggle('active');mobileMenu.classList.toggle('open');menuOverlay.classList.toggle('open');}
 
-        window.addEventListener('scroll', setActiveLink);
-        window.addEventListener('load', setActiveLink);
-    </script>
+const modalOverlay=document.getElementById('modalOverlay');
+function openModal(){modalOverlay.classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){modalOverlay.classList.remove('open');document.body.style.overflow='';}
+function closeModalBackdrop(e){if(e.target===modalOverlay)closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function toggleFaq(el){
+  const item=el.parentElement,answer=item.querySelector('.faq-a'),isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;});
+  if(!isOpen){item.classList.add('open');answer.style.maxHeight=answer.scrollHeight+'px';}
+}
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
